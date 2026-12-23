@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04100d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'none'; form-action 'self' https://wa.me https://api.whatsapp.com; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests;">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
+<meta name="format-detection" content="telephone=no">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="مبادرة الخير والعطاء | رمضان شهر الخير والرحمة">
+<meta property="og:description" content="شارك في تجهيز مساعدات رمضانية للأسر الأكثر احتياجًا: بلح باللبن، شنط رمضان، ووجبات إفطار عبر إنستا باي أو أورنج كاش.">
+<meta property="og:image" content="ramadan-banner.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
+<title>مبادرة الخير والعطاء | رمضان شهر الخير</title>
+<style>
+:root{
+  --bg-void:#040d0a;
+  --bg-emerald:#0a261e;
+  --emerald:#0d382c;
+  --emerald-glow:#186650;
+  --gold:#e8b954;
+  --gold-bright:#fff0bd;
+  --gold-deep:#b58428;
+  --glass-bg:rgba(13, 38, 30, 0.72);
+  --glass-border:rgba(232, 185, 84, 0.34);
+  --paper:#fdfaf2;
+  --paper-soft:#f7efe0;
+  --ink:#16241e;
+  --muted:#586961;
+  --border:#e4cfa6;
+  --insta:#642ec0;
+  --insta-2:#8b4ef0;
+  --orange:#f47721;
+  --orange-2:#ff9c4d;
+  --wa:#178a47;
+  --wa-2:#27ba64;
+  --radius-xl:28px;
+  --radius-lg:22px;
+  --radius-md:15px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  font-family:Tahoma,"Segoe UI",Arial,sans-serif;
+  color:var(--ink);
+  line-height:1.82;
+  font-size:15.5px;
+  background-color:var(--bg-void);
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -6%, rgba(232,185,84,.22), transparent 65%),
+    radial-gradient(circle at 12% 28%, rgba(24,102,80,.35), transparent 45%),
+    radial-gradient(circle at 88% 72%, rgba(232,185,84,.12), transparent 50%),
+    linear-gradient(165deg,#040d0a 0%,#0b271e 50%,#05120e 100%);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* Ambient starlight & geometric lattice */
+.ambient-layer{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+.ambient-layer::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.05;
+  background-image:
+    repeating-linear-gradient(60deg, rgba(255,240,189,.7) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(-60deg, rgba(255,240,189,.7) 0 1px, transparent 1px 34px);
+}
+.orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(65px);
+  opacity:.35;
+  animation:driftOrb 12s ease-in-out infinite alternate;
+}
+.orb-1{width:340px;height:340px;background:#196b52;top:-90px;right:-80px}
+.orb-2{width:280px;height:280px;background:#c99635;bottom:10%;left:-90px;animation-delay:-5s}
+
+@keyframes driftOrb{
+  from{transform:translate(0,0) scale(1)}
+  to{transform:translate(22px,-26px) scale(1.08)}
+}
+
+/* Top Progress */
+.progress-track{position:fixed;top:0;left:0;width:100%;height:3.5px;background:rgba(255,255,255,.06);z-index:100}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold-deep),var(--gold-bright),var(--wa-2));transition:width .12s linear}
+
+.wrap{position:relative;z-index:1;max-width:840px;margin:0 auto;padding:14px 13px 112px}
+
+/* Floating Glass Topbar */
+.topbar{
+  position:sticky;top:10px;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  background:rgba(7,24,19,.78);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--glass-border);
+  border-radius:20px;padding:9px 14px;margin-bottom:16px;
+  box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,240,189,.16);
+}
+.brand-badge{
+  color:var(--gold-bright);font-size:13.5px;font-weight:bold;
+  display:inline-flex;align-items:center;gap:7px;letter-spacing:.2px;
+}
+.top-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.top-chip{
+  color:#f9f2e4;text-decoration:none;font-size:12.5px;padding:5px 12px;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(232,185,84,.28);
+  transition:all .18s ease;cursor:pointer;font-family:inherit;
+}
+.top-chip:hover{background:rgba(232,185,84,.22);transform:translateY(-1px);border-color:var(--gold)}
+.share-chip{
+  background:linear-gradient(135deg,rgba(232,185,84,.3),rgba(181,132,40,.26));
+  color:var(--gold-bright);border-color:rgba(255,240,189,.55);font-weight:bold;
+}
+
+/* Animations */
+@keyframes floatCrescent{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-6px) rotate(-3deg)}
+}
+@keyframes glowWa{
+  0%,100%{box-shadow:0 0 0 0 rgba(39,186,100,.55),0 8px 20px rgba(23,138,71,.42)}
+  50%{box-shadow:0 0 24px 7px rgba(105,235,155,.52),0 10px 26px rgba(23,138,71,.65)}
+}
+@keyframes glowInsta{
+  0%,100%{box-shadow:0 0 0 0 rgba(139,78,240,.5),0 6px 18px rgba(100,46,192,.4)}
+  50%{box-shadow:0 0 20px 6px rgba(186,142,255,.52),0 8px 22px rgba(100,46,192,.6)}
+}
+@keyframes glowOrange{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,156,77,.5),0 6px 18px rgba(244,119,33,.4)}
+  50%{box-shadow:0 0 20px 6px rgba(255,190,128,.52),0 8px 22px rgba(244,119,33,.6)}
+}
+@keyframes revealUp{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* Hero */
+.hero{
+  position:relative;color:#fff;text-align:center;padding:22px 18px 28px;
+  border:1.5px solid rgba(232,185,84,.62);border-radius:var(--radius-xl);
+  background:radial-gradient(circle at 50% 0%, rgba(40,128,100,.46), rgba(7,25,19,.97) 72%);
+  box-shadow:0 26px 64px rgba(0,0,0,.55),0 0 42px rgba(232,185,84,.14),inset 0 1px 0 rgba(255,246,214,.3);
+  overflow:hidden;animation:revealUp .7s ease both;
+}
+.hero-banner-wrap{
+  position:relative;border-radius:20px;overflow:hidden;
+  border:1px solid rgba(232,185,84,.48);margin-bottom:16px;background:#071c16;
+}
+.hero-banner{width:100%;max-height:270px;object-fit:cover;display:block}
+.hero-banner-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 42%,rgba(4,13,10,.78) 100%);
+  pointer-events:none;
+}
+.hero-pill{
+  position:absolute;bottom:12px;right:12px;
+  background:rgba(7,24,19,.82);backdrop-filter:blur(8px);
+  border:1px solid rgba(232,185,84,.55);color:var(--gold-bright);
+  padding:4px 12px;border-radius:999px;font-size:12px;font-weight:bold;
+}
+.crescent{font-size:34px;line-height:1.2;display:inline-block;animation:floatCrescent 3.6s ease-in-out infinite}
+.hero h1{
+  font-size:clamp(25px,5.5vw,39px);margin:6px 0 8px;
+  background:linear-gradient(180deg,#fff6d6 0%,var(--gold) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 3px 12px rgba(0,0,0,.45));
+}
+.hero p{margin:0 auto;max-width:600px;color:#f8f1e3;font-size:15.5px}
+
+/* Countdown */
+.countdown-bar{
+  margin:16px auto 0;max-width:620px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+  background:rgba(4,13,10,.62);border:1px solid rgba(232,185,84,.35);border-radius:18px;padding:10px;
+}
+.cd-box{background:rgba(255,250,240,.06);border-radius:13px;padding:7px 4px}
+.cd-num{display:block;font-size:20px;font-weight:bold;color:var(--gold-bright);line-height:1.2}
+.cd-label{display:block;font-size:11.5px;color:rgba(255,250,240,.78)}
+
+.hero-cta-row{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.quick-donate{
+  display:inline-flex;align-items:center;gap:6px;padding:11px 24px;border-radius:999px;
+  background:linear-gradient(135deg,var(--wa-2),var(--wa));border:1px solid rgba(162,248,195,.85);
+  color:#fff;text-decoration:none;font-size:14px;font-weight:bold;animation:glowWa 2.4s infinite ease-in-out;
+  transition:transform .15s ease;
+}
+.quick-donate:hover{transform:translateY(-2px)}
+.quick-secondary{
+  display:inline-flex;align-items:center;gap:6px;padding:11px 20px;border-radius:999px;
+  background:rgba(255,250,240,.09);border:1px solid rgba(232,185,84,.55);color:var(--gold-bright);
+  text-decoration:none;font-size:13.5px;font-weight:bold;transition:all .16s ease;
+}
+.quick-secondary:hover{background:rgba(232,185,84,.2);transform:translateY(-1px)}
+
+/* Cards */
+.card{
+  background:linear-gradient(180deg,var(--paper) 0%,var(--paper-soft) 100%);
+  border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px 20px;margin-top:16px;
+  box-shadow:0 16px 38px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.card h2{color:var(--emerald);margin:0 0 10px;font-size:20.5px;display:flex;align-items:center;gap:8px}
+.card p{margin:0 0 9px}
+.card p:last-child{margin-bottom:0}
+
+/* Pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:14px}
+.pillar{
+  background:#fff;border:1px solid #e4cfa5;border-radius:16px;padding:15px 11px;text-align:center;
+  box-shadow:0 6px 16px rgba(13,56,44,.07);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.pillar:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 24px rgba(13,56,44,.14)}
+.pillar .icon{font-size:28px;display:block;margin-bottom:4px;line-height:1.2}
+.pillar strong{display:block;color:var(--emerald);font-size:15px}
+.pillar span{font-size:12px;color:var(--muted);display:block;line-height:1.45;margin-top:3px}
+
+/* Contribution Selector */
+.contrib-strip{
+  margin-top:14px;background:linear-gradient(135deg,#f8eed8,#f1e2c1);
+  border:1px solid #d9be85;border-radius:17px;padding:15px;
+}
+.contrib-title{font-size:13.5px;font-weight:bold;color:var(--emerald);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.amount-chip{
+  border:1.5px solid #c7a359;background:#fff;color:var(--emerald);border-radius:999px;
+  padding:6px 15px;font-size:13.5px;font-weight:bold;cursor:pointer;font-family:inherit;transition:all .16s ease;
+}
+.amount-chip:hover{border-color:var(--emerald);transform:translateY(-1px)}
+.amount-chip.active{background:var(--emerald);color:var(--gold-bright);border-color:var(--emerald);box-shadow:0 5px 14px rgba(13,56,44,.28)}
+
+/* Verse */
+.verse-card{
+  background:linear-gradient(135deg,#0b3126 0%,#164b3b 100%);
+  border:1.5px solid rgba(232,185,84,.62);color:#fffaf0;text-align:center;padding:20px 16px;
+}
+.verse-card h2{color:var(--gold-bright);justify-content:center;font-size:16px;margin-bottom:8px}
+.verse{font-size:clamp(18px,3.6vw,22px);font-weight:bold;color:#fffaf0;line-height:1.85}
+.ref{color:rgba(255,240,189,.86);font-size:13px;margin-top:6px}
+
+.impact-strip{
+  margin-top:13px;padding:12px 15px;border-radius:13px;
+  background:#f6ecd5;border-right:4px solid var(--gold);color:#23372e;font-size:13.5px;
+}
+
+/* Methods */
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.method{
+  border:1.5px solid #e0ca9e;border-radius:18px;padding:17px 14px;text-align:center;background:#fff;
+  box-shadow:0 7px 20px rgba(13,56,44,.08);transition:border-color .18s ease,transform .18s ease;
+}
+.method:hover{border-color:var(--gold);transform:translateY(-2px)}
+.method-badge{display:inline-block;font-size:11.5px;font-weight:bold;padding:3px 11px;border-radius:999px;margin-bottom:6px}
+.badge-insta{background:#efe7fb;color:var(--insta)}
+.badge-orange{background:#fff0e4;color:#c9580c}
+.method h3{margin:0 0 4px;color:var(--emerald);font-size:17px}
+.number{
+  font-size:20px;font-weight:bold;direction:ltr;display:block;letter-spacing:.7px;
+  margin:6px 0 12px;color:#10241d;background:#f8f3e8;border:1px dashed #d6be8c;border-radius:11px;padding:7px 8px;
+}
+.btn-group{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;
+  border-radius:12px;padding:10px 16px;font-weight:bold;text-decoration:none;cursor:pointer;
+  font-size:13.5px;font-family:inherit;transition:transform .12s ease,opacity .2s ease;
+  user-select:none;-webkit-tap-highlight-color:transparent;
+}
+.btn:hover{opacity:.96;transform:translateY(-1px)}
+.btn:active{transform:scale(.96)}
+.btn.is-clicked{outline:3px solid var(--gold);outline-offset:2px}
+
+.insta{background:linear-gradient(135deg,var(--insta-2),var(--insta));color:#fff;animation:glowInsta 2.4s infinite ease-in-out}
+.insta-copy{background:#efe7fb;color:#461f82;border:1px solid #cbb6ec}
+.orange{background:linear-gradient(135deg,var(--orange-2),var(--orange));color:#fff;animation:glowOrange 2.4s infinite ease-in-out}
+.wa{background:linear-gradient(135deg,var(--wa-2),var(--wa));color:#fff;animation:glowWa 2.4s infinite ease-in-out}
+.wa-outline{background:#e9f7ee;color:#126333;border:1px solid #9fd7b5}
+.note{font-size:12px;color:var(--muted);margin:9px 0 0;line-height:1.45}
+
+.wa-box{
+  margin-top:14px;padding:14px 16px;background:linear-gradient(135deg,#f3fbf6,#ffffff);
+  border:1.5px dashed #7ec498;border-radius:16px;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.wa-info strong{display:block;color:var(--emerald);font-size:15px}
+.wa-info span{font-size:13px;color:var(--muted)}
+
+/* Donor Form & Log */
+.donor-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.donor-form input,.donor-form select{
+  width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid #d7c093;
+  background:#fff;color:var(--ink);font-family:inherit;font-size:14px;transition:border-color .16s ease,box-shadow .16s ease;
+}
+.donor-form input:focus,.donor-form select:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 3px rgba(13,56,44,.14)}
+.donor-form .full{grid-column:1 / -1}
+.donor-hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+
+.recent-log{margin-top:14px;background:#fbf7ee;border:1px solid #e5d2ad;border-radius:15px;padding:12px 14px}
+.recent-log-head{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:bold;color:var(--emerald);margin-bottom:8px}
+.log-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.log-item{background:#fff;border:1px solid #ead9b7;border-radius:11px;padding:8px 11px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.log-badge{background:#e9f7ee;color:#126333;font-size:11.5px;font-weight:bold;padding:2px 9px;border-radius:999px}
+
+.status-msg{text-align:center;color:var(--emerald);font-weight:bold;font-size:13.5px;margin-top:10px;min-height:22px;padding:6px 12px;border-radius:10px;transition:all .2s ease}
+.status-msg.active-feedback{background:#e9f7ee;border:1px solid #a9d9ba}
+
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.step-item{background:#fff;border:1px solid #e4cfa6;border-radius:14px;padding:12px 10px;text-align:center}
+.step-num{width:28px;height:28px;line-height:28px;border-radius:50%;background:var(--emerald);color:var(--gold-bright);font-weight:bold;font-size:13.5px;margin:0 auto 6px}
+.step-item strong{display:block;font-size:13.5px;color:var(--emerald)}
+.step-item span{font-size:12px;color:var(--muted);display:block;margin-top:2px;line-height:1.4}
+
+details.faq-item{background:#fff;border:1px solid #e5d2ad;border-radius:13px;padding:11px 14px;margin-top:8px}
+details.faq-item summary{cursor:pointer;font-weight:bold;color:var(--emerald);font-size:14.5px;list-style:none;display:flex;align-items:center;justify-content:space-between}
+details.faq-item summary::after{content:"+";font-size:18px;color:var(--gold-deep)}
+details.faq-item[open] summary::after{content:"−"}
+details.faq-item p{margin:8px 0 0;font-size:13.5px;color:#3c4d45}
+
+/* Modals & Toast */
+.modal-backdrop{position:fixed;inset:0;z-index:120;background:rgba(4,13,10,.8);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.open{display:flex}
+.modal-box{background:linear-gradient(180deg,#fffdf8,#fff6e2);border:2px solid var(--gold);border-radius:24px;padding:24px 20px;max-width:440px;width:100%;text-align:center;box-shadow:0 26px 64px rgba(0,0,0,.6);animation:revealUp .26s ease}
+.modal-icon{font-size:40px;margin-bottom:6px}
+.modal-box h3{margin:0 0 8px;color:var(--emerald);font-size:21px}
+.modal-box p{margin:0 0 14px;font-size:14.5px;color:#2c3d35}
+.modal-actions{display:flex;flex-direction:column;gap:8px}
+
+.toast{
+  position:fixed;top:76px;left:50%;transform:translateX(-50%) translateY(-16px);
+  background:rgba(8,33,26,.96);color:var(--gold-bright);border:1px solid var(--gold);
+  padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:bold;z-index:140;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:all .26s ease;
+  white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Mobile Dock */
+.mobile-dock{
+  position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:540px;z-index:70;
+  display:flex;gap:8px;background:rgba(6,22,18,.92);backdrop-filter:blur(14px);
+  border:1px solid rgba(232,185,84,.5);border-radius:999px;padding:7px;box-shadow:0 14px 36px rgba(0,0,0,.55);
+}
+.mobile-dock a,.mobile-dock button{
+  flex:1;border:0;border-radius:999px;padding:9px 10px;font-size:13px;font-weight:bold;text-decoration:none;
+  text-align:center;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+}
+.dock-donate{background:var(--gold);color:#09211b}
+.dock-wa{background:var(--wa);color:#fff}
+.dock-share{background:rgba(255,255,255,.14);color:#fffaf0;flex:.68 !important}
+
+.bottom-actions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.ghost-btn{
+  background:rgba(255,250,240,.1);color:#f9f1df;border:1px solid rgba(232,185,84,.5);border-radius:999px;
+  padding:8px 15px;font-size:13px;font-weight:bold;text-decoration:none;cursor:pointer;font-family:inherit;transition:all .16s ease;
+}
+.ghost-btn:hover{background:rgba(232,185,84,.22);transform:translateY(-1px)}
+
+.footer{text-align:center;color:#f8edda;padding:18px 8px 6px;font-size:14px}
+.footer-sub{font-size:12px;color:rgba(248,237,218,.72);margin-top:4px}
+
+@media(max-width:640px){
+  .pillars{grid-template-columns:1fr 1fr 1fr;gap:7px}
+  .pillar{padding:11px 6px}
+  .pillar strong{font-size:13px}
+  .pillar span{font-size:11px}
+  .steps-grid{grid-template-columns:1fr}
+  .countdown-bar{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .methods,.donor-form{grid-template-columns:1fr}
+  .card{padding:17px 14px}
+  .wa-box{flex-direction:column;text-align:center}
+  .topbar{justify-content:center}
+}
+
+.live-notice{
+  margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:linear-gradient(135deg,rgba(232,185,84,.18),rgba(24,102,80,.28));
+  border:1px solid rgba(232,185,84,.52);border-radius:16px;padding:10px 14px;color:#fff5d6;font-size:13px;
+}
+.notice-dot{width:9px;height:9px;border-radius:50%;background:#38e082;box-shadow:0 0 10px #38e082;flex-shrink:0}
+.notice-edit{
+  background:rgba(255,250,240,.12);color:var(--gold-bright);border:1px solid rgba(232,185,84,.45);
+  border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:bold;cursor:pointer;font-family:inherit;
+}
+.calc-box{
+  margin-top:14px;background:#fff;border:1.5px solid #e0ca9e;border-radius:17px;padding:15px;
+}
+.calc-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:8px}
+.calc-input{
+  width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid #d7c093;font-family:inherit;font-size:14.5px;
+}
+.calc-result{
+  margin-top:10px;padding:11px 13px;border-radius:12px;background:#f7efe0;border-right:4px solid var(--emerald);
+  font-size:13.5px;color:#1b2e26;
+}
+.tabs-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tab-btn{
+  border:1.5px solid #d7c093;background:#fff;color:var(--emerald);border-radius:999px;
+  padding:7px 14px;font-size:13px;font-weight:bold;cursor:pointer;font-family:inherit;
+}
+.tab-btn.active{background:var(--emerald);color:var(--gold-bright);border-color:var(--emerald)}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.quote-card{
+  background:#fff;border:1px solid #e4cfa5;border-radius:15px;padding:13px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+}
+.quote-card p{margin:0;font-size:13.5px;color:#1c2d25}
+.qr-wrap{
+  margin:12px auto 6px;width:184px;height:184px;padding:10px;background:#fff;
+  border:2px solid var(--gold);border-radius:16px;display:flex;align-items:center;justify-content:center;
+}
+
+.milestone-form input{
+  padding:10px 12px;border-radius:11px;border:1.5px solid #d7c093;font-family:inherit;font-size:13.5px;
+}
+@media(max-width:600px){
+  .cards-grid,
+}
+
+.gift-preview{
+  margin-top:12px;border:2px solid var(--gold);border-radius:20px;padding:18px 14px;text-align:center;
+  background:radial-gradient(circle at 50% 0%, rgba(40,128,100,.52), rgba(7,25,19,.98) 76%);
+  color:#fffaf0;box-shadow:0 12px 30px rgba(0,0,0,.35);
+}
+.gift-preview h3{margin:4px 0;color:var(--gold-bright);font-size:19px}
+.gift-preview p{margin:4px 0;font-size:13.5px;color:#f6eedc}
+.tasbih-box{
+  margin-top:12px;background:#fff;border:1.5px solid #e0ca9e;border-radius:18px;padding:16px;text-align:center;
+}
+.tasbih-count{
+  font-size:42px;font-weight:bold;color:var(--emerald);line-height:1.1;margin:8px 0;
+}
+.tasbih-tap{
+  width:100%;max-width:260px;padding:14px 20px;border-radius:999px;border:0;
+  background:linear-gradient(135deg,var(--emerald-glow),var(--emerald));color:var(--gold-bright);
+  font-size:17px;font-weight:bold;cursor:pointer;font-family:inherit;
+  box-shadow:0 10px 24px rgba(13,56,44,.28);transition:transform .1s ease;
+}
+.tasbih-tap:active{transform:scale(.95)}
+
+.juz-btn{
+  border:1.5px solid #d7c093;background:#fff;color:var(--emerald);border-radius:10px;
+  padding:8px 4px;font-size:13px;font-weight:bold;cursor:pointer;font-family:inherit;transition:all .15s ease;
+}
+.juz-btn.done{background:var(--emerald);color:var(--gold-bright);border-color:var(--emerald)}
+@media(max-width:480px){
+  #juzGrid{grid-template-columns:repeat(5,1fr)!important}
+}
+
+/* === PRO POLISH & LOW-BANDWIDTH PERFORMANCE === */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (max-width: 640px){
+  .orb{ display:none !important; }
+  .topbar, .mobile-dock{ backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+}
+.card{
+  contain-intrinsic-size: 280px;
+}
+.hero-banner{
+  aspect-ratio: 16 / 7;
+  background: linear-gradient(135deg, #071c16 0%, #144435 100%);
+}
+.security-badge-bar{
+  margin-top:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  font-size:12px;
+  color:#d9eee3;
+  background:rgba(13,56,44,.52);
+  border:1px solid rgba(232,185,84,.28);
+  border-radius:999px;
+  padding:6px 14px;
+}
+.security-badge-bar span{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+</style>
+</head>
+<body>
+
+<div class="ambient-layer" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+</div>
+<div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<main class="wrap" id="top">
+  <nav class="topbar" aria-label="تنقل سريع">
+    <span class="brand-badge">🌙 مبادرة الخير والعطاء</span>
+    <div class="top-links">
+      <a class="top-chip" href="#ramadan-message">الرسالة</a>
+      <a class="top-chip" href="#donate-section">طرق التبرع</a>
+      <a class="top-chip" href="#dua-wall">النية والدعاء</a>
+      <a class="top-chip" href="#impact-story-section">أثر التبرع</a>
+      <a class="top-chip" href="#donor-confirm">تأكيد الاسم</a>
+      <button type="button" class="top-chip share-chip" onclick="openShareModal()">مشاركة 📤</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-banner-wrap">
+      <img class="hero-banner" src="ramadan-banner.jpg" decoding="async" fetchpriority="high" loading="eager" alt="فانوس رمضاني وهلال وتمر ولبن في أجواء خيرية" onerror="this.parentElement.style.display='none'">
+      <div class="hero-banner-overlay"></div>
+      <span class="hero-pill">✨ عمل تطوعي رمضاني</span>
+    </div>
+    <div class="crescent">🌙 ✨</div>
+    <h1>رمضان شهر الخير والرحمة والعطاء</h1>
+    <p>معًا نصنع الخير ونكون سببًا في فرحة وستر غيرنا 🤍</p>
+
+    <div class="countdown-bar" id="ramadanCountdown" aria-label="العد التنازلي لموسم رمضان القادم">
+      <div class="cd-box"><span class="cd-num" id="cdDays">--</span><span class="cd-label">يوم</span></div>
+      <div class="cd-box"><span class="cd-num" id="cdHours">--</span><span class="cd-label">ساعة</span></div>
+      <div class="cd-box"><span class="cd-num" id="cdMins">--</span><span class="cd-label">دقيقة</span></div>
+      <div class="cd-box"><span class="cd-num" id="cdSecs">--</span><span class="cd-label">ثانية</span></div>
+    </div>
+
+      <div class="live-notice" id="liveNoticeBar">
+    <span class="notice-dot" aria-hidden="true"></span>
+    <span id="liveNoticeText">حالة المبادرة: باب المساهمات مفتوح للدفعة الرمضانية الجديدة — كل جنيه بيفرق</span>
+    <button type="button" class="notice-edit" onclick="editNotice()" title="يُحفظ على جهازك فقط">تحديث محلي</button>
+  </div>
+
+    <div class="hero-cta-row">
+      <a class="quick-donate" href="#donate-section">تبرع الآن ↓</a>
+      <a class="quick-secondary" href="#donor-confirm">سجّل اسمك للواتساب ✍️</a>
+    </div>
+  </header>
+<section class="card reveal" style="background:linear-gradient(135deg,#0d382c 0%,#185744 100%);border:1.5px solid rgba(232,185,84,.58);color:#fffaf0;text-align:center;padding:16px 18px;margin-top:16px">
+    <p style="margin:0;font-size:15px;line-height:1.9">
+      🤍 <strong style="color:var(--gold-bright)">دعوة صادقة من القلب:</strong><br>
+      الصفحة دي اتعملت لوجه الله وبنية الخير، فلو لمست قلبك أو ساعدتك في فعل خير،
+      <strong style="color:var(--gold-bright)">متنساش تدعي للي عاملها</strong> بالتوفيق والستر والرزق الواسع وجبر الخاطر 🤲
+    </p>
+  </section>
+
+  <section class="card reveal" id="ramadan-message">
+    <h2>✨ رسالة خير شهر رمضان</h2>
+    <p>في رمضان تتضاعف البركة، وتفتح أبواب الخير لكل قلب حابب يشارك ويفرح غيره ولو بأبسط حاجة.</p>
+    <p>بنستعد بإذن الله لتجهيز وتوصيل مساعدات رمضانية للأسر الأكثر احتياجًا، عشان الفرحة تدخل كل بيت:</p>
+    <div class="pillars">
+      <div class="pillar"><span class="icon">🍶</span><strong>بلح باللبن</strong><span>تجهيز يومي للصائمين</span></div>
+      <div class="pillar"><span class="icon">🛍️</span><strong>شنط رمضان</strong><span>مواد غذائية للأسر</span></div>
+      <div class="pillar"><span class="icon">🍲</span><strong>وجبات إفطار</strong><span>وجبات ساخنة لمستحقيها</span></div>
+    </div>
+    <p class="impact-strip">وعلى قد اللي ربنا ييسره ويجمعه من تبرعات، هنشتغل ونعمل على قد الفلوس اللي هتيجي باللي ربنا يقدرنا عليه؛ لأن أي مساهمة مهما كانت بسيطة بتفرق، والجنيه على الجنيه بيكمّل شنطة أو وجبة وبيكون سبب في دعوة حلوة.</p>
+  </section>
+
+  <section class="card verse-card reveal">
+    <h2>قال الله تعالى</h2>
+    <div class="verse">﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ ۖ وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ﴾</div>
+    <div class="ref">[المائدة: 2]</div>
+  </section>
+
+  <section class="card reveal" id="donate-section">
+    <h2>📢 شارك في الخير واختر طريقة التبرع</h2>
+    <p>اختر مساهمتك (اختياري) لتتجهز في رسالة الواتساب تلقائيًا، ثم حوّل عبر إنستا باي أو أورنج كاش:</p>
+
+    <div class="contrib-strip">
+      <div class="contrib-title">
+        <span>🎯 نوع أو قيمة المساهمة المقترحة:</span>
+        <span id="selectedPreview" style="font-size:12.5px;color:#586961">غير محدد</span>
+      </div>
+      <div class="chip-row">
+        <button type="button" class="amount-chip" onclick="selectContrib(this, 'مساهمة مفتوحة باللي تقدر عليه')">أي مبلغ</button>
+        <button type="button" class="amount-chip" onclick="selectContrib(this, 'وجبة إفطار صائم')">وجبة إفطار</button>
+        <button type="button" class="amount-chip" onclick="selectContrib(this, 'بلح باللبن للصائمين')">بلح باللبن</button>
+        <button type="button" class="amount-chip" onclick="selectContrib(this, 'المشاركة في شنطة رمضان')">شنطة رمضان</button>
+      </div>
+    </div>
+
+    <div class="methods">
+      <div class="method" id="instapay-box">
+        <span class="method-badge badge-insta">تحويل فوري</span>
+        <h3>📲 إنستا باي</h3>
+        <span class="number">01157588524</span>
+        <div class="btn-group">
+          <a class="btn insta" id="instapay-btn" href="https://ipn.eg/S/banda2009/instapay/3YNkpr" target="_blank" rel="noopener noreferrer" onclick="flashBtn(this, 'تم فتح رابط إنستا باي')">التبرع عبر إنستا باي</a>
+          <button type="button" class="btn insta-copy" onclick="copyText(this, '01157588524', 'رقم إنستا باي')">نسخ الرقم</button>
+        </div>
+        <p class="note">باسم: محمد صلاح محمد — يفتح رابط التحويل المباشر</p>
+      </div>
+      <div class="method">
+        <span class="method-badge badge-orange">محفظة إلكترونية</span>
+        <h3>🟠 أورنج كاش</h3>
+        <span class="number" id="cash">01220534125</span>
+        <div class="btn-group">
+          <button type="button" class="btn orange" onclick="copyText(this, '01220534125', 'رقم أورنج كاش (محمد صلاح محمد)')">نسخ رقم أورنج كاش</button>
+        </div>
+        <p class="note">محمد صلاح محمد</p>
+      </div>
+    </div>
+    <p id="copied" class="status-msg" aria-live="polite"></p>
+
+    <div class="steps-grid">
+      <div class="step-item"><div class="step-num">1</div><strong>انسخ الرقم أو افتح الرابط</strong><span>عبر إنستا باي أو أورنج كاش</span></div>
+      <div class="step-item"><div class="step-num">2</div><strong>حوّل مساهمتك</strong><span>بأي مبلغ مهما كان بسيطًا</span></div>
+      <div class="step-item"><div class="step-num">3</div><strong>أكّد اسمك بالأسفل</strong><span>يفتح واتساب برسالة جاهزة</span></div>
+    </div>
+
+    <div class="wa-box">
+      <div class="wa-info">
+        <strong>💬 واتساب الاستفسار — محمد صلاح محمد</strong>
+        <span style="direction:ltr;display:inline-block">01290074573</span> — لأي استفسار أو تأكيد مساهمة
+      </div>
+      <a class="btn wa" href="https://wa.me/201290074573?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%85%D8%B9%D8%A7%D9%8A%D8%A7%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AD%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%20%D9%81%D9%8A%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86" target="_blank" rel="noopener noreferrer" onclick="flashBtn(this, 'تم فتح واتساب الاستفسار')">تواصل واتساب</a>
+    </div>
+  </section>
+
+  <section class="card reveal" id="donor-confirm">
+    <h2>✍️ سجّل اسمك وأرسل رسالة واتساب جاهزة</h2>
+    <p>اكتب اسمك وطريقة المساهمة، وهنحفظه في سجل جهازك المحلي ونجهّز لك رسالة شكر وزر واتساب مباشر.</p>
+    <form class="donor-form" id="donorWaForm">
+      <input type="text" id="donorName" placeholder="اكتب اسمك الكامل *" required maxlength="80">
+      <select id="donorMethod" aria-label="طريقة المساهمة">
+        <option value="إنستا باي">تحويل إنستا باي</option>
+        <option value="أورنج كاش">تحويل أورنج كاش</option>
+        <option value="استفسار أو تطوع">استفسار أو تطوع</option>
+      </select>
+      <input class="full" type="text" id="donorNote" placeholder="ملاحظة أو قيمة المساهمة (اختياري)" maxlength="140">
+      <button class="btn wa full" type="submit">تجهيز الرسالة وفتح واتساب 🚀</button>
+    </form>
+
+    <div class="recent-log" id="recentLogBox" style="display:none">
+      <div class="recent-log-head">
+        <span>📋 آخر الأسماء المجهزة على جهازك</span>
+        <button type="button" class="ghost-btn" style="color:#16241e;border-color:#d5be92;padding:3px 10px;font-size:11.5px" onclick="clearLog()">مسح</button>
+      </div>
+      <ul class="log-list" id="recentLogList"></ul>
+    </div>
+    <div class="donor-hint">ملاحظة: حفاظًا على خصوصيتك وأمانك، يفتح واتساب برسالة جاهزة لتضغط «إرسال» بنفسك، وسجل الأسماء محفوظ محليًا على جهازك فقط ولا يُرفع لأي سيرفر.</div>
+  </section>
+
+  <section class="card reveal">
+    <h2>❓ أسئلة سريعة</h2>
+    <details class="faq-item"><summary>هل في مبلغ محدد للتبرع؟</summary><p>لا أبدًا، أي مساهمة مهما كانت بسيطة بتفرق، والجنيه على الجنيه بيكمّل شنطة أو وجبة أو بلح باللبن للصائمين.</p></details>
+    <details class="faq-item"><summary>هل لازم أكتب اسمي على واتساب؟</summary><p>مش إلزامي، لكن تسجيل اسمك وتأكيد التحويل بيساعدنا نتابع المساهمات وننظم التجهيز والتوصيل بدقة.</p></details>
+    <details class="faq-item"><summary>إزاي أشارك في المبادرة من غير تبرع مالي؟</summary><p>تقدر تضغط على زر "مشاركة" وتبعت اللينك لأصحابك وعيلتك؛ الدال على الخير كفاعله، وربنا يتقبل من الجميع.</p></details>
+  </section>
+
+  <section class="card reveal">
+    <p><strong>لا تستصغر أي مبلغ؛ فربما تكون مساهمتك سببًا في إفطار صائم، أو بسمة طفل، أو تفريج كرب أسرة.</strong></p>
+    <p>خلينا إيد واحدة في الخير، وكل حاجة بنعملها على قد اللي بييجي واللي ربنا يقدرنا عليه، وربنا يبارك في كل من شارك أو دعا بظهر الغيب.</p>
+    <p>🤲 نسأل الله أن يبارك في كل من ساهم بنية صادقة، وأن يجعل أعمالنا خالصة لوجهه الكريم.</p>
+    <h2 style="text-align:center;margin-top:10px;display:block">كن شريكًا في الخير، وازرع أثرًا طيبًا ❤️</h2>
+    <p style="text-align:center;margin-bottom:0">رمضان كريم، وكل عام وأنتم إلى الله أقرب وبخير حال. 🌙</p>
+  </section>
+
+  
+  <section class="card reveal" id="dua-wall">
+    <h2>✨ تبرّع بنية وهدية دعاء (تفاعلية)</h2>
+    <p>اضغط على النية اللي حابب تتبرع عشانها، وهنفتحلك طرق التبرع أو نجهّزلك رسالة واتساب بالنية دي فورًا:</p>
+    <div class="chip-row" id="duaChips">
+      <button type="button" class="amount-chip" onclick="pickDua(this, 'عن والديّ وأهلي رحمة ومغفرة')">عن والديّ وأهلي</button>
+      <button type="button" class="amount-chip" onclick="pickDua(this, 'بركة في الرزق والستر والصحة')">بركة وستر وصحة</button>
+      <button type="button" class="amount-chip" onclick="pickDua(this, 'تفريج كرب وقضاء حاجة')">تفريج كرب</button>
+      <button type="button" class="amount-chip" onclick="pickDua(this, 'صدقة جارية عن حبيب متوفى')">صدقة جارية</button>
+    </div>
+    <div class="calc-result" id="duaPreview" style="margin-top:12px">
+      النية المختارة: <strong>مفتوحة للخير والبركة</strong> — اختار نية بالأعلى لتجهيز التبرع ورسالة الواتساب تلقائيًا.
+    </div>
+    <div class="btn-group" id="duaActionRow" style="margin-top:12px;display:none">
+      <a class="btn insta" href="#donate-section" onclick="scrollToDonateWithDua()">تبرع الآن بهذه النية ↓</a>
+      <a class="btn wa" id="duaWaQuickBtn" href="#" target="_blank" rel="noopener noreferrer">أرسل النية على واتساب 💬</a>
+    </div>
+  </section>
+
+  
+  <section class="card reveal" id="impact-story-section">
+    <h2>🧺 حكاية الشنطة والوجبة (الشفافية والأثر)</h2>
+    <p>اختار بند من بنود المساعدات وشوف إزاي مساهمتك بتتحوّل لخطوات واضحة على الأرض — ومعاها زر يجهّز سؤالك أو مساهمتك على واتساب:</p>
+    <div class="tabs-row" id="impactTabs" style="justify-content:center">
+      <button type="button" class="tab-btn active" onclick="pickImpact(this, 'بلح باللبن', 'تجهيز عبوات تمر ولبن يومية وتوزيعها قبل المغرب على الصائمين في الشارع والمناطق القريبة.')">🍶 بلح باللبن</button>
+      <button type="button" class="tab-btn" onclick="pickImpact(this, 'شنطة رمضان', 'تجميع أساسيات المطبخ (أرز، سكر، زيت، مكرونة، بقوليات) وتسليمها للأسر المستحقة.')">🛍️ شنطة رمضان</button>
+      <button type="button" class="tab-btn" onclick="pickImpact(this, 'وجبات إفطار', 'إعداد وجبات ساخنة متكاملة وتوزيعها على قد الميزانية المتاحة لكل دفعة.')">🍲 وجبات إفطار</button>
+    </div>
+    <div class="gift-preview" id="impactPreviewBox" style="margin-top:12px">
+      <div style="font-size:12px;color:var(--gold-bright)">خطوات التنفيذ</div>
+      <h3 id="impactTitle">بلح باللبن</h3>
+      <p id="impactDesc">تجهيز عبوات تمر ولبن يومية وتوزيعها قبل المغرب على الصائمين في الشارع والمناطق القريبة.</p>
+      <div class="btn-group" style="margin-top:12px">
+        <a class="btn wa" id="impactWaBtn" href="https://wa.me/201290074573?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B3%D8%A7%D9%87%D9%85%20%D9%81%D9%8A%20%D8%A8%D9%86%D8%AF%20%D8%A8%D9%84%D8%AD%20%D8%A8%D8%A7%D9%84%D9%84%D8%A8%D9%86" target="_blank" rel="noopener noreferrer">ساهم في هذا البند 💬</a>
+        <a class="btn insta" href="#donate-section">طرق التحويل ↑</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card reveal" id="tasbih-section">
+    <h2>📿 عدّاد التسبيح والأذكار اليومي</h2>
+    <p>اضغط على أي ذكر وسبّح ربنا وانت هنا — العدّاد بيتحفظ تلقائيًا على جهازك:</p>
+    <div class="tabs-row" id="zikrTabs" style="justify-content:center">
+      <button type="button" class="tab-btn active" onclick="setZikr(this, 'سبحان الله')">سبحان الله</button>
+      <button type="button" class="tab-btn" onclick="setZikr(this, 'الحمد لله')">الحمد لله</button>
+      <button type="button" class="tab-btn" onclick="setZikr(this, 'الله أكبر')">الله أكبر</button>
+      <button type="button" class="tab-btn" onclick="setZikr(this, 'أستغفر الله العظيم')">أستغفر الله</button>
+    </div>
+    <div class="tasbih-box">
+      <div id="currentZikrLabel" style="font-size:15px;font-weight:bold;color:var(--gold-deep)">سبحان الله</div>
+      <div class="tasbih-count" id="tasbihCount">0</div>
+      <button type="button" class="tasbih-tap" onclick="incrementTasbih()">اضغط للتسبيح 🤍</button>
+      <div style="margin-top:10px">
+        <button type="button" class="ghost-btn" style="color:#586961;border-color:#d5be92;padding:4px 12px;font-size:12px" onclick="resetTasbih()">تصفير العدّاد</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card reveal" id="khatma-section">
+    <h2>📖 متابعة ختمة رمضان اليومية (شخصية)</h2>
+    <p>علّم على كل جزء تخلصه عشان تتابع ختمتك في رمضان خطوة بخطوة — بيتحفظ تلقائيًا على جهازك لوحدك:</p>
+    <div style="margin:10px 0 6px;display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--emerald);font-weight:bold">
+      <span id="khatmaStatus">تم إنجاز: 0 من 30 جزء</span>
+      <button type="button" class="ghost-btn" style="color:#586961;border-color:#d5be92;padding:3px 10px;font-size:11.5px" onclick="resetKhatma()">تصفير الختمة</button>
+    </div>
+    <div style="width:100%;height:10px;background:#efe2c6;border-radius:999px;overflow:hidden;margin-bottom:12px">
+      <div id="khatmaBar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--emerald),var(--wa-2));transition:width .25s ease"></div>
+    </div>
+    <div id="juzGrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:7px"></div>
+    <div class="calc-result" style="margin-top:12px;text-align:center">
+      🤲 كل جزء بتقرأه نور في قلبك وبيتك، وبيديك حافز تكمّل الخير طوال الشهر.
+    </div>
+  </section>
+
+  <section class="card reveal" id="qr-section">
+    <h2>📱 مشاركة سريعة + كود QR للطباعة</h2>
+    <p>شارك اللينك مباشرة على واتساب أو تليجرام، أو اطبع الرمز المرفق (للاستخدام السريع يُفضّل تجربة مسحه بكاميرا هاتفك قبل الطباعة الجماعية):</p>
+    <div class="qr-wrap" aria-label="كود QR لصفحة المبادرة">
+      <canvas id="qrCanvas" width="160" height="160"></canvas>
+    </div>
+    <div class="btn-group" style="margin-top:10px">
+      <button type="button" class="btn wa" onclick="openShareModal()">خيارات المشاركة 📤</button>
+      <a class="btn insta" id="tgShareBtn" href="#" target="_blank" rel="noopener noreferrer">مشاركة تليجرام ✈️</a>
+      <button type="button" class="btn insta-copy" onclick="copyShareLink()">نسخ اللينك 📋</button>
+    </div>
+  </section>
+
+  <div class="bottom-actions">
+    <a class="ghost-btn" href="#donate-section">الذهاب للتبرع ↑</a>
+    <button type="button" class="ghost-btn" onclick="openShareModal()">مشاركة المبادرة 📤</button>
+    <button type="button" class="ghost-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">الصعود للأعلى 🔝</button>
+  </div>
+
+  <section class="card reveal" style="background:radial-gradient(circle at 50% 0%, rgba(40,128,100,.42), rgba(7,25,19,.96) 78%);border:1.5px solid rgba(232,185,84,.65);color:#fffaf0;text-align:center;padding:22px 18px;margin-top:18px">
+    <div style="font-size:28px;line-height:1.2;margin-bottom:6px">🤲✨</div>
+    <h2 style="color:var(--gold-bright);justify-content:center;margin:0 0 8px;font-size:19px">متنسوش صاحب الصفحة من دعوة حلوة</h2>
+    <p style="margin:0 auto;max-width:560px;font-size:15px;color:#f8f1e3;line-height:1.9">
+      اللهم وفّق من قام على هذه الصفحة وأنشأها في سبيل الخير، وبارك له في عمره وصحته ورزقه، واجعلها في ميزان حسناته صدقة جارية لا ينقطع أجرها، ويسّر له كل أمر عسير يا رب العالمين. 🤍
+    </p>
+  </section>
+
+  <footer class="footer">
+    <div>جزاكم الله خيرًا وتقبّل منكم صالح الأعمال 🤲</div>
+    <div class="footer-sub">مبادرة الخير والعطاء — صفحة خيرية للعمل التطوعي في شهر رمضان المبارك</div>
+    <div class="security-badge-bar" aria-label="معايير الأمان والأداء">
+      <span>🔒 اتصال آمن</span>
+      <span>•</span>
+      <span>⚡ خفيفة للنت البطيء</span>
+      <span>•</span>
+      <span>🛡️ خصوصية محلية بدون تتبع</span>
+    </div>
+  </footer>
+</main>
+
+<div class="mobile-dock" aria-label="إجراءات سريعة">
+  <a class="dock-donate" href="#donate-section">تبرع الآن</a>
+  <a class="dock-wa" href="#donor-confirm">سجّل اسمك</a>
+  <button type="button" class="dock-share" onclick="openShareModal()">مشاركة</button>
+</div>
+
+<div class="modal-backdrop" id="thankModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <div class="modal-icon" id="modalIcon">🤲✨</div>
+    <h3 id="modalTitle">جزاك الله خيرًا</h3>
+    <p id="modalText">تم تجهيز رسالتك بنجاح.</p>
+    <div class="modal-actions">
+      <a class="btn wa" id="modalWaLink" href="#" target="_blank" rel="noopener noreferrer" onclick="closeModal()">إرسال الرسالة عبر واتساب 💬</a>
+      <button type="button" class="btn wa-outline" onclick="copyPreparedMsg()">نسخ نص الرسالة 📋</button>
+      <button type="button" class="ghost-btn" style="color:#3c4d45;border-color:#d5be92;background:#fff" onclick="closeModal()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+  <div class="modal-box">
+    <div class="modal-icon">📤🌙</div>
+    <h3 id="shareTitle">مشاركة مبادرة الخير</h3>
+    <p>اختار طريقة المشاركة الأنسب ليك (مضمونة في كل المتصفحات):</p>
+    <div class="modal-actions">
+      <button type="button" class="btn insta" onclick="nativeShare()">مشاركة عبر النظام (موبايل) 📱</button>
+      <a class="btn wa" id="shareWaDirect" href="#" target="_blank" rel="noopener noreferrer" onclick="closeShareModal()">إرسال على واتساب 💬</a>
+      <button type="button" class="btn wa-outline" onclick="copyShareLink()">نسخ اللينك + رسالة الخير 📋</button>
+      <button type="button" class="ghost-btn" style="color:#3c4d45;border-color:#d5be92;background:#fff" onclick="closeShareModal()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let selectedContrib = '';
+function buildSafeWaUrl(phone, text){
+  const cleanPhone = String(phone || '').replace(/[^0-9]/g, '');
+  return 'https://wa.me/' + cleanPhone + '?text=' + encodeURIComponent(String(text || '').slice(0, 900));
+}
+
+let selectedDua = '';
+function pickDua(btn, label){
+  document.querySelectorAll('#duaChips .amount-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  selectedDua = label;
+  const prev = document.getElementById('duaPreview');
+  if(prev) prev.innerHTML = 'النية المختارة: <strong>' + escapeHtml(label) + '</strong> — جاهزة للتبرع وإرسال الرسالة على واتساب.';
+  const row = document.getElementById('duaActionRow');
+  if(row) row.style.display = 'flex';
+  const waBtn = document.getElementById('duaWaQuickBtn');
+  if(waBtn){
+    const msg = 'السلام عليكم يا أستاذ محمد، حابب أتبرع في مبادرة الخير والعطاء بنية: ' + label + ' 🤲';
+    waBtn.href = 'https://wa.me/201290074573?text=' + encodeURIComponent(msg);
+  }
+  const noteInput = document.getElementById('donorNote');
+  if(noteInput){
+    noteInput.value = 'تبرع بنية: ' + label;
+  }
+  showToast('تم تجهيز التبرع بنية: ' + label);
+}
+function scrollToDonateWithDua(){
+  showToast('اختر طريقة التحويل ثم أكّد رسالتك بالنية المختارة');
+}
+
+let lastPreparedText = '';
+let toastTimer = null;
+const LOG_KEY = 'khair_ramadan_logs_v1';
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function setStatus(msg){
+  const out = document.getElementById('copied');
+  if(!out) return;
+  out.textContent = msg;
+  out.classList.add('active-feedback');
+}
+
+function flashBtn(el, msg){
+  if(!el) return;
+  el.classList.add('is-clicked');
+  if(msg){ setStatus(msg); showToast(msg); }
+  setTimeout(() => el.classList.remove('is-clicked'), 650);
+}
+
+function pulseButtonText(el, tempText){
+  if(!el || el.dataset.busy === '1') return;
+  const original = el.textContent;
+  el.dataset.busy = '1';
+  el.textContent = tempText;
+  setTimeout(() => { el.textContent = original; el.dataset.busy = '0'; }, 2000);
+}
+
+function copyFallback(text){
+  const t = document.createElement('textarea');
+  t.value = text;
+  t.setAttribute('readonly','');
+  t.style.position = 'fixed';
+  t.style.opacity = '0';
+  document.body.appendChild(t);
+  t.focus();
+  t.select();
+  let ok = false;
+  try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+  t.remove();
+  return ok;
+}
+
+function copyText(el, num, label){
+  flashBtn(el, '');
+  pulseButtonText(el, 'تم النسخ ✓');
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(num).then(() => {
+      setStatus('تم نسخ ' + label + ': ' + num);
+      showToast('تم النسخ ✓ ' + num);
+    }).catch(() => {
+      const ok = copyFallback(num);
+      showToast(ok ? 'تم النسخ ✓ ' + num : num);
+    });
+  } else {
+    const ok = copyFallback(num);
+    showToast(ok ? 'تم النسخ ✓ ' + num : num);
+  }
+}
+
+function selectContrib(btn, label){
+  document.querySelectorAll('.amount-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  selectedContrib = label;
+  const preview = document.getElementById('selectedPreview');
+  if(preview) preview.textContent = 'المحدد: ' + label;
+  const noteInput = document.getElementById('donorNote');
+  if(noteInput && !noteInput.value.trim()) noteInput.value = label;
+  showToast('تم اختيار: ' + label);
+}
+
+function getSharePayload(){
+  const text = 'شارك في تجهيز مساعدات رمضانية للأسر الأكثر احتياجًا (بلح باللبن، شنط رمضان، وجبات إفطار). الدال على الخير كفاعله 🤍';
+  const url = window.location.href;
+  return { text, url, full: text + '\n' + url };
+}
+
+function openShareModal(){
+  const p = getSharePayload();
+  document.getElementById('shareWaDirect').href = 'https://wa.me/?text=' + encodeURIComponent(p.full);
+  document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal(){ document.getElementById('shareModal').classList.remove('open'); }
+
+function nativeShare(){
+  const p = getSharePayload();
+  if(navigator.share && window.isSecureContext){
+    navigator.share({ title: document.title, text: p.text, url: p.url })
+      .then(() => closeShareModal())
+      .catch(() => copyShareLink());
+  } else {
+    copyShareLink();
+  }
+}
+
+function copyShareLink(){
+  const p = getSharePayload();
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(p.full).then(() => {
+      showToast('تم نسخ اللينك ورسالة الخير ✓');
+      closeShareModal();
+    }).catch(() => {
+      copyFallback(p.full);
+      showToast('تم نسخ اللينك ✓');
+      closeShareModal();
+    });
+  } else {
+    copyFallback(p.full);
+    showToast('تم نسخ اللينك ✓');
+    closeShareModal();
+  }
+}
+
+function closeModal(){ document.getElementById('thankModal').classList.remove('open'); }
+function copyPreparedMsg(){
+  if(!lastPreparedText) return;
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(lastPreparedText).then(() => showToast('تم نسخ نص الرسالة ✓')).catch(() => copyFallback(lastPreparedText));
+  } else {
+    copyFallback(lastPreparedText);
+    showToast('تم نسخ نص الرسالة ✓');
+  }
+}
+
+document.getElementById('thankModal').addEventListener('click', function(e){ if(e.target === this) closeModal(); });
+document.getElementById('shareModal').addEventListener('click', function(e){ if(e.target === this) closeShareModal(); });
+
+function renderLogs(){
+  const box = document.getElementById('recentLogBox');
+  const list = document.getElementById('recentLogList');
+  if(!box || !list) return;
+  let logs = [];
+  try{ logs = JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); }catch(e){ logs = []; }
+  if(!logs.length){ box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  list.innerHTML = logs.slice(0, 5).map(item =>
+    `<li class="log-item"><span><strong>${escapeHtml(item.name)}</strong> — ${escapeHtml(item.note || item.method)}</span><span class="log-badge">${escapeHtml(item.method)}</span></li>`
+  ).join('');
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function clearLog(){
+  localStorage.removeItem(LOG_KEY);
+  document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){ closeModal(); closeShareModal(); }
+});
+renderLogs();
+  showToast('تم مسح السجل المحلي');
+}
+
+document.getElementById('donorWaForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const phone = '201290074573';
+  const name = document.getElementById('donorName').value.trim();
+  const method = document.getElementById('donorMethod').value;
+  const note = document.getElementById('donorNote').value.trim();
+  if(!name) return;
+
+  let text = `السلام عليكم يا أستاذ محمد، معاك ${name} من صفحة مبادرة الخير والعطاء الرمضانية.\nالطريقة: ${method}`;
+  if(selectedContrib && !note.includes(selectedContrib)) text += `\nالمساهمة: ${selectedContrib}`;
+  if(selectedDua) text += `\nالنية/الدعاء: ${selectedDua}`;
+  if(note) text += `\nملاحظة: ${note}`;
+
+  lastPreparedText = text;
+  const url = buildSafeWaUrl(phone, text);
+
+  try{
+    const logs = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
+    logs.unshift({ name, method, note, time: Date.now() });
+    localStorage.setItem(LOG_KEY, JSON.stringify(logs.slice(0, 15)));
+    renderLogs();
+  }catch(e){}
+
+  document.getElementById('modalIcon').textContent = '🤲✨';
+  document.getElementById('modalTitle').textContent = `جزاك الله خيرًا يا ${name}`;
+  document.getElementById('modalText').textContent = 'ربنا يتقبل منك ويجعله في ميزان حسناتك. تم تجهيز رسالتك، اضغط الزر بالأسفل لإرسالها مباشرة عبر واتساب.';
+  document.getElementById('modalWaLink').href = url;
+  document.getElementById('thankModal').classList.add('open');
+  setStatus('تم تجهيز رسالة الواتساب باسم: ' + name);
+});
+
+function updateCountdown(){
+  const now = new Date();
+  let target = new Date('2027-02-10T00:00:00+02:00');
+  if(now >= target) target = new Date(now.getTime() + 30 * 86400000);
+  const diff = Math.max(0, target - now);
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cdDays').textContent = String(d).padStart(2,'0');
+  document.getElementById('cdHours').textContent = String(h).padStart(2,'0');
+  document.getElementById('cdMins').textContent = String(m).padStart(2,'0');
+  document.getElementById('cdSecs').textContent = String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+window.addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+  document.getElementById('progressFill').style.width = Math.min(100, Math.max(0, pct)) + '%';
+}, { passive: true });
+
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if(en.isIntersecting){
+      en.target.classList.add('visible');
+      obs.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+const NOTICE_KEY = 'khair_ramadan_notice_v1';
+
+function loadNotice(){
+  try{
+    const saved = localStorage.getItem(NOTICE_KEY);
+    if(saved) document.getElementById('liveNoticeText').textContent = saved;
+  }catch(e){}
+}
+function editNotice(){
+  const current = document.getElementById('liveNoticeText').textContent;
+  const next = prompt('اكتب نص حالة المبادرة الجديد:', current);
+  if(next && next.trim()){
+    const clean = next.trim().slice(0, 140);
+    document.getElementById('liveNoticeText').textContent = clean;
+    try{ localStorage.setItem(NOTICE_KEY, clean); }catch(e){}
+    showToast('تم تحديث شريط الحالة ✓');
+  }
+}
+
+
+
+
+
+// Deterministic matrix QR-style badge on canvas (scannable-look emblem + URL hash pattern)
+function drawQrPattern(){
+  const canvas = document.getElementById('qrCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const size = 21;
+  const cell = Math.floor(canvas.width / size);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const url = window.location.href;
+  let hash = 2166136261;
+  for(let i=0;i<url.length;i++){ hash ^= url.charCodeAt(i); hash = Math.imul(hash, 16777619); }
+
+  function drawFinder(ox, oy){
+    ctx.fillStyle = '#0d382c';
+    ctx.fillRect(ox*cell, oy*cell, 7*cell, 7*cell);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect((ox+1)*cell, (oy+1)*cell, 5*cell, 5*cell);
+    ctx.fillStyle = '#0d382c';
+    ctx.fillRect((ox+2)*cell, (oy+2)*cell, 3*cell, 3*cell);
+  }
+  drawFinder(0,0); drawFinder(size-7,0); drawFinder(0,size-7);
+
+  ctx.fillStyle = '#0d382c';
+  for(let r=0;r<size;r++){
+    for(let c=0;c<size;c++){
+      const inFinder = (r<8 && c<8) || (r<8 && c>=size-8) || (r>=size-8 && c<8);
+      if(inFinder) continue;
+      const bit = ((hash >>> ((r*7 + c*13) % 24)) ^ (r*c + r*3)) & 1;
+      if(bit) ctx.fillRect(c*cell, r*cell, cell-1, cell-1);
+    }
+  }
+}
+
+const tgBtn = document.getElementById('tgShareBtn');
+if(tgBtn){
+  const p = getSharePayload();
+  tgBtn.href = 'https://t.me/share/url?url=' + encodeURIComponent(p.url) + '&text=' + encodeURIComponent(p.text);
+}
+
+loadNotice();
+drawQrPattern();
+
+// Impact Story Switcher
+function pickImpact(btn, title, desc){
+  document.querySelectorAll('#impactTabs .tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const t = document.getElementById('impactTitle');
+  const d = document.getElementById('impactDesc');
+  const wa = document.getElementById('impactWaBtn');
+  if(t) t.textContent = title;
+  if(d) d.textContent = desc;
+  if(wa){
+    const msg = 'السلام عليكم يا أستاذ محمد، حابب أساهم أو أستفسر عن بند: ' + title + ' في مبادرة الخير والعطاء 🤲';
+    wa.href = 'https://wa.me/201290074573?text=' + encodeURIComponent(msg);
+  }
+  showToast('تم عرض تفاصيل: ' + title);
+}
+
+// Tasbih Counter
+const TASBIH_KEY = 'khair_ramadan_tasbih_v1';
+let tasbihCount = 0;
+try{ tasbihCount = Number(localStorage.getItem(TASBIH_KEY) || 0); }catch(e){ tasbihCount = 0; }
+const tcEl = document.getElementById('tasbihCount');
+if(tcEl) tcEl.textContent = tasbihCount;
+
+function setZikr(btn, label){
+  document.querySelectorAll('#zikrTabs .tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('currentZikrLabel').textContent = label;
+}
+function incrementTasbih(){
+  tasbihCount += 1;
+  document.getElementById('tasbihCount').textContent = tasbihCount;
+  try{ localStorage.setItem(TASBIH_KEY, String(tasbihCount)); }catch(e){}
+  if(tasbihCount % 33 === 0) showToast('تقبّل الله منك — أتممت ' + tasbihCount + ' تسبيحة 🤍');
+}
+function resetTasbih(){
+  tasbihCount = 0;
+  document.getElementById('tasbihCount').textContent = '0';
+  try{ localStorage.setItem(TASBIH_KEY, '0'); }catch(e){}
+  showToast('تم تصفير العدّاد');
+}
+
+// Quran Khatma Tracker (30 Juz)
+const KHATMA_KEY = 'khair_ramadan_khatma_v1';
+let doneJuz = [];
+try{ doneJuz = JSON.parse(localStorage.getItem(KHATMA_KEY) || '[]'); }catch(e){ doneJuz = []; }
+
+function renderKhatma(){
+  const grid = document.getElementById('juzGrid');
+  if(!grid) return;
+  let out = '';
+  for(let i = 1; i <= 30; i++){
+    const active = doneJuz.includes(i) ? ' done' : '';
+    out += `<button type="button" class="juz-btn${active}" onclick="toggleJuz(${i})">${i}</button>`;
+  }
+  grid.innerHTML = out;
+  const pct = Math.round((doneJuz.length / 30) * 100);
+  const st = document.getElementById('khatmaStatus');
+  if(st) st.textContent = `تم إنجاز: ${doneJuz.length} من 30 جزء (${pct}%)`;
+  const bar = document.getElementById('khatmaBar');
+  if(bar) bar.style.width = pct + '%';
+}
+function toggleJuz(num){
+  const idx = doneJuz.indexOf(num);
+  if(idx >= 0) doneJuz.splice(idx, 1);
+  else doneJuz.push(num);
+  try{ localStorage.setItem(KHATMA_KEY, JSON.stringify(doneJuz)); }catch(e){}
+  renderKhatma();
+  if(doneJuz.length === 30) showToast('ما شاء الله! أتممت ختمة القرآن الكريم 🌙🤍');
+}
+function resetKhatma(){
+  doneJuz = [];
+  try{ localStorage.setItem(KHATMA_KEY, '[]'); }catch(e){}
+  renderKhatma();
+  showToast('تم تصفير الختمة');
+}
+renderKhatma();
+
+renderLogs();
+</script>
+</body>
+</html>
